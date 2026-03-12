@@ -1,0 +1,153 @@
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Page ── */
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e2ddd7;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif;
+  padding: 1rem;
+}
+
+/* ── Calculator shell ── */
+.calculator {
+  width: min(320px, 100%);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background: #faf8f5;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Display ── */
+.display {
+  padding: 1.25rem 1.25rem 0.8rem;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.expression-text {
+  font-size: 0.875rem;
+  color: #a09890;
+  min-height: 1.1em;
+  word-break: break-all;
+  text-align: right;
+  line-height: 1.3;
+}
+
+.display-text {
+  font-size: 4.5rem;
+  font-weight: 300;
+  color: #1a1814;
+  line-height: 1;
+  word-break: break-all;
+  text-align: right;
+  transition: font-size 0.15s ease;
+}
+
+/* ── Button grid ── */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 10px 10px 14px;
+}
+
+/* ── Base button ── */
+.btn {
+  background: #ede9e3;
+  color: #1a1814;
+  border: none;
+  border-radius: 14px;
+  aspect-ratio: 1;
+  font-size: 1.35rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.1s ease, transform 0.08s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:hover {
+  background: #e3dfd8;
+}
+
+.btn:active {
+  background: #d4cfc8;
+  transform: scale(0.93);
+}
+
+/* ── Function buttons (AC/C, +/−, %) ── */
+.btn-fn {
+  background: #d8d4ce;
+  color: #3a3630;
+  font-weight: 500;
+}
+
+.btn-fn:hover {
+  background: #ccc7c1;
+}
+
+.btn-fn:active {
+  background: #bfbab3;
+  transform: scale(0.93);
+}
+
+/* ── Operator buttons (÷ × − + =) ── */
+.btn-op {
+  background: #2a2824;
+  color: #faf8f5;
+  font-weight: 300;
+}
+
+.btn-op:hover {
+  background: #3d3b36;
+}
+
+.btn-op:active {
+  background: #1a1814;
+  transform: scale(0.93);
+}
+
+/* Highlighted state when operator is pending */
+.btn-op.active {
+  background: #faf8f5;
+  color: #2a2824;
+  box-shadow: inset 0 0 0 2px #2a2824;
+}
+
+/* ── Wide zero button ── */
+.btn-zero {
+  grid-column: span 2;
+  border-radius: 999px;
+  aspect-ratio: unset;
+  justify-content: flex-start;
+  padding-left: 1.35rem;
+}
+
+/* ── Responsive: very small screens ── */
+@media (max-width: 340px) {
+  .display-text {
+    font-size: 3rem;
+  }
+
+  .btn {
+    font-size: 1.1rem;
+    border-radius: 10px;
+  }
+}
